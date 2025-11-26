@@ -1,0 +1,209 @@
+.chat-button-container {
+  position: fixed;
+  bottom: 100px; /* Moved higher to avoid covering profile button */
+  right: 20px;
+  z-index: 1001; /* Above mobile nav */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.5s ease-out 0.3s forwards;
+}
+
+/* Adjust position for mobile devices */
+@media (max-width: 991px) {
+  .chat-button-container {
+    bottom: 120px; /* Moved higher to avoid covering floating nav bar */
+    right: 16px;
+  }
+  
+  .chat-button {
+    width: 56px;
+    height: 56px; /* Standard button size */
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: none;
+    margin-bottom: 50px;
+  }
+  
+  .chat-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgb(255, 255, 255);
+  }
+  
+  .chat-icon {
+    color: rgb(16, 67, 235);
+    font-size: 24px;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: white;
+  color: blue;
+  border: 2px solid blue;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(74, 110, 224, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  outline: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 50%;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 110, 224, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(74, 110, 224, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 110, 224, 0);
+  }
+}
+
+.chat-button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(74, 110, 224, 0.5);
+  background: linear-gradient(135deg, #5a7ee0 0%, #3a5dbd 100%);
+  animation: pulse 1.5s infinite;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.chat-button:hover::before {
+  opacity: 1;
+}
+
+.chat-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 4px 15px rgba(74, 110, 224, 0.3);
+  animation: none;
+}
+
+/* Improve focus state for accessibility */
+.chat-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(74, 110, 224, 0.4);
+}
+
+/* Add a subtle floating animation when chat is minimized */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.chat-button-container.minimized .chat-button {
+  animation: float 3s ease-in-out infinite;
+}
+
+.chat-icon {
+  font-size: 24px;
+  transition: transform 0.3s ease;
+}
+
+.chat-button:hover .chat-icon {
+  transform: scale(1.1);
+}
+
+.chat-tooltip {
+  position: absolute;
+  right: 75px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  color: #2d3748;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 1001;
+}
+
+.chat-button:hover .chat-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  display: none;
+}
+
+/* Pulse animation for the button */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 17, 239, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(10, 65, 244, 0.918);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(17, 28, 243, 0.902);
+  }
+}
+
+.chat-button.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .chat-button-container {
+    bottom: 110px; /* Ensure clearance above floating nav bar */
+    right: 24px;
+  }
+  
+  .chat-button {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .chat-icon {
+    font-size: 22px;
+  }
+  
+  .chat-tooltip {
+    display: none; /* Hide tooltip on mobile */
+  }
+}
+
+/* Hide chat button when chat is open on mobile */
+@media (max-width: 480px) {
+  .chat-button-container.chat-open {
+    display: none;
+  }
+}

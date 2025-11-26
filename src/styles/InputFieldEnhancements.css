@@ -1,0 +1,138 @@
+/* Global Input Field Enhancements for UniTrade */
+/* This file ensures consistent input field behavior across all pages */
+
+/* Prevent icon overlay issues globally */
+.input-with-icon {
+  position: relative !important;
+  display: block !important;
+}
+
+.input-with-icon .input-icon {
+  position: absolute !important;
+  left: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #6c757d !important;
+  font-size: 0.9rem !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.input-with-icon input,
+.input-with-icon .form-control {
+  padding-left: 2.5rem !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Ensure proper spacing for different input sizes */
+.input-with-icon input[type="email"],
+.input-with-icon input[type="password"],
+.input-with-icon input[type="text"],
+.input-with-icon input[type="tel"],
+.input-with-icon .form-control {
+  min-height: 38px !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+/* Focus state improvements */
+.input-with-icon input:focus + .input-icon,
+.input-with-icon .form-control:focus + .input-icon {
+  color: #007bff !important;
+}
+
+/* Mobile responsiveness for input fields */
+@media (max-width: 768px) {
+  .input-with-icon input,
+  .input-with-icon .form-control {
+    padding-left: 2.25rem !important;
+    font-size: 16px !important; /* Prevent zoom on iOS */
+    min-height: 44px !important; /* Better touch targets */
+  }
+  
+  .input-with-icon .input-icon {
+    left: 10px !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+/* Prevent text selection on icons */
+.input-icon {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Ensure icons don't interfere with input functionality */
+.input-with-icon .input-icon {
+  cursor: text !important;
+}
+
+/* Fix for any potential z-index issues */
+.input-with-icon {
+  isolation: isolate !important;
+}
+
+/* Consistent styling for all form controls */
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out !important;
+}
+
+/* Ensure proper focus ring visibility */
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: #80bdff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25) !important;
+}
+
+/* Prevent layout shift during focus */
+.form-control,
+input,
+textarea,
+select {
+  box-sizing: border-box !important;
+}
+
+/* Accessibility improvements */
+.input-with-icon input:focus,
+.input-with-icon .form-control:focus {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .input-with-icon .input-icon {
+    color: #000 !important;
+  }
+  
+  .form-control,
+  input,
+  textarea,
+  select {
+    border-width: 2px !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .form-control,
+  input,
+  textarea,
+  select,
+  .input-with-icon .input-icon {
+    transition: none !important;
+  }
+}

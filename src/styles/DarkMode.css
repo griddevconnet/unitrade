@@ -1,0 +1,350 @@
+/* Global Dark Mode Styles */
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f7f6;
+  --bg-card: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #e0e0e0;
+  --accent-color: #0d6efd;
+  --accent-hover: #0b5ed7;
+  --danger-color: #dc3545;
+  --success-color: #198754;
+  --warning-color: #ffc107;
+  --info-color: #0dcaf0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --navbar-bg: #ffffff;
+  --sidebar-bg: #f8f9fa;
+  --sidebar-active: #e8f0fe;
+  --sidebar-hover: #e9ecef;
+  --dropdown-bg: #ffffff;
+  --dropdown-hover: #f8f9fa;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-card: #1e1e1e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #adb5bd;
+  --border-color: #444444;
+  --accent-color: #8ab4f8;
+  --accent-hover: #a5c8ff;
+  --danger-color: #f07178;
+  --success-color: #7cb342;
+  --warning-color: #ffb74d;
+  --info-color: #64b5f6;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --input-bg: #2a2a2a;
+  --input-border: #444444;
+  --navbar-bg: #1e1e1e;
+  --sidebar-bg: #1e1e1e;
+  --sidebar-active: #1c2a4d;
+  --sidebar-hover: #2a2a2a;
+  --dropdown-bg: #2a2a2a;
+  --dropdown-hover: #3a3a3a;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Base Styles */
+body.dark-mode,
+[data-theme="dark"] {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Navbar */
+[data-theme="dark"] .navbar,
+body.dark-mode .navbar {
+  background-color: var(--navbar-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .navbar-brand,
+[data-theme="dark"] .nav-link,
+body.dark-mode .navbar-brand,
+body.dark-mode .nav-link {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .navbar .dropdown-menu,
+body.dark-mode .navbar .dropdown-menu {
+  background-color: var(--dropdown-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item,
+body.dark-mode .dropdown-item {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+body.dark-mode .dropdown-item:hover {
+  background-color: var(--dropdown-hover);
+}
+
+/* Cards */
+[data-theme="dark"] .card,
+body.dark-mode .card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+[data-theme="dark"] .card-header,
+body.dark-mode .card-header {
+  background-color: var(--bg-card);
+  border-bottom-color: var(--border-color);
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .card-title,
+[data-theme="dark"] h5,
+[data-theme="dark"] h4,
+[data-theme="dark"] h3,
+body.dark-mode .card-title,
+body.dark-mode h5,
+body.dark-mode h4,
+body.dark-mode h3 {
+  color: #e0e0e0;
+}
+
+/* Forms */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-select::placeholder,
+body.dark-mode .form-control::placeholder,
+body.dark-mode .form-select::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus,
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .form-control[readonly],
+body.dark-mode .form-control:disabled,
+body.dark-mode .form-control[readonly] {
+  background-color: #3a3a3a;
+  color: #adb5bd;
+}
+
+[data-theme="dark"] .form-label,
+body.dark-mode .form-label {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .form-text,
+body.dark-mode .form-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Account Information */
+[data-theme="dark"] .account-info label,
+[data-theme="dark"] .settings-content label,
+body.dark-mode .account-info label,
+body.dark-mode .settings-content label {
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .account-info h5,
+[data-theme="dark"] .settings-content h5,
+body.dark-mode .account-info h5,
+body.dark-mode .settings-content h5 {
+  color: #e0e0e0;
+}
+
+/* Buttons */
+[data-theme="dark"] .btn-primary,
+body.dark-mode .btn-primary {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #121212;
+}
+
+[data-theme="dark"] .btn-outline-primary,
+body.dark-mode .btn-outline-primary {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .btn-outline-primary:hover,
+body.dark-mode .btn-outline-primary:hover {
+  background-color: var(--accent-color);
+  color: #121212;
+}
+
+/* Tables */
+[data-theme="dark"] .table,
+body.dark-mode .table {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd),
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover,
+body.dark-mode .table-hover tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+/* List Groups */
+[data-theme="dark"] .list-group-item,
+body.dark-mode .list-group-item {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .list-group-item-action:hover,
+body.dark-mode .list-group-item-action:hover {
+  background-color: var(--sidebar-hover);
+}
+
+[data-theme="dark"] .list-group-item.active,
+body.dark-mode .list-group-item.active {
+  background-color: var(--sidebar-active);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/* Modals */
+[data-theme="dark"] .modal-content,
+body.dark-mode .modal-content {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer,
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+  border-color: var(--border-color);
+}
+
+/* Alerts */
+[data-theme="dark"] .alert-primary,
+body.dark-mode .alert-primary {
+  background-color: rgba(138, 180, 248, 0.15);
+  border-color: rgba(138, 180, 248, 0.4);
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] .alert-danger,
+body.dark-mode .alert-danger {
+  background-color: rgba(240, 113, 120, 0.15);
+  border-color: rgba(240, 113, 120, 0.4);
+  color: var(--danger-color);
+}
+
+[data-theme="dark"] .alert-success,
+body.dark-mode .alert-success {
+  background-color: rgba(124, 179, 66, 0.15);
+  border-color: rgba(124, 179, 66, 0.4);
+  color: var(--success-color);
+}
+
+/* Badges */
+[data-theme="dark"] .badge.bg-primary,
+body.dark-mode .badge.bg-primary {
+  background-color: var(--accent-color) !important;
+  color: #121212;
+}
+
+/* Links */
+[data-theme="dark"] a,
+body.dark-mode a {
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] a:hover,
+body.dark-mode a:hover {
+  color: var(--accent-hover);
+}
+
+/* Product cards and listings */
+[data-theme="dark"] .product-card,
+body.dark-mode .product-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+/* Profile sidebar */
+[data-theme="dark"] .profile-sidebar,
+body.dark-mode .profile-sidebar {
+  background-color: var(--sidebar-bg);
+}
+
+[data-theme="dark"] .profile-sidebar .nav-link,
+body.dark-mode .profile-sidebar .nav-link {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-sidebar .nav-link:hover,
+body.dark-mode .profile-sidebar .nav-link:hover {
+  background-color: var(--sidebar-hover);
+}
+
+[data-theme="dark"] .profile-sidebar .nav-link.active,
+body.dark-mode .profile-sidebar .nav-link.active {
+  background-color: var(--sidebar-active);
+  color: var(--accent-color);
+}
+
+/* Settings page */
+[data-theme="dark"] .settings-container,
+body.dark-mode .settings-container {
+  background-color: var(--bg-secondary);
+}
+
+/* Inputs with icons */
+[data-theme="dark"] .input-group-text,
+body.dark-mode .input-group-text {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-secondary);
+}
+
+/* Pagination */
+[data-theme="dark"] .pagination .page-link,
+body.dark-mode .pagination .page-link {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .pagination .page-item.active .page-link,
+body.dark-mode .pagination .page-item.active .page-link {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #121212;
+}
+
+/* Tooltips */
+[data-theme="dark"] .tooltip .tooltip-inner,
+body.dark-mode .tooltip .tooltip-inner {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}

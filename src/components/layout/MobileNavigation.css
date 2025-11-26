@@ -1,0 +1,220 @@
+/* Modern Floating Mobile Navigation Bar */
+.mobile-nav {
+  position: fixed;
+  bottom: 10px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(13, 71, 161, 0.92) !important; /* deeper blue base */
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 204, 0, 0.6) !important; /* yellow accent border */
+  border-radius: 25px !important;
+  padding: 12px 8px;
+  z-index: 1000;
+  height: 70px;
+  box-shadow: 
+    0 8px 28px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 204, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  animation: slideUpFloat 0.5s ease-out;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #f5f7ff;
+  font-size: 11px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+  min-width: 55px;
+  position: relative;
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: 22px;
+  margin-bottom: 3px;
+  color: #e3f2fd;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f5f7ff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffcc00 !important;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.45);
+}
+
+.nav-item.active .nav-icon {
+  color: #ffcc00 !important;
+  transform: scale(1.15);
+}
+
+.nav-item.active .nav-label {
+  color: #ffcc00 !important;
+}
+
+/* Enhanced Add Button */
+.add-button {
+  margin-top: -25px;
+  background: linear-gradient(135deg, #ffcc00, #ffb300) !important; /* yellow primary action */
+  color: #0D47A1 !important;
+  padding: 16px;
+  border-radius: 50%;
+  box-shadow: 
+    0 8px 25px rgba(255, 204, 0, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 0.18);
+  height: 64px;
+  width: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.add-button .nav-icon {
+  font-size: 26px;
+  margin: 0;
+  color: #0D47A1 !important;
+}
+
+.add-button .nav-label {
+  display: none;
+}
+
+/* Enhanced Touch Feedback */
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+.nav-item:active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  transform: translateY(-1px) scale(0.98);
+}
+
+.add-button:hover {
+  transform: translateY(-28px) scale(1.05);
+  box-shadow: 
+    0 12px 35px rgba(13, 71, 161, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 0.15);
+}
+
+.add-button:active {
+  transform: translateY(-23px) scale(0.98);
+  box-shadow: 
+    0 6px 20px rgba(13, 71, 161, 0.6),
+    0 0 0 4px rgba(255, 255, 255, 0.2);
+}
+
+/* Hide on desktop */
+@media (min-width: 992px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* Floating Animation */
+@keyframes slideUpFloat {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Floating Pulse Animation */
+@keyframes floatingPulse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.mobile-nav {
+  animation: slideUpFloat 0.5s ease-out, floatingPulse 4s ease-in-out infinite 2s;
+}
+
+/* Safe area for notches */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-nav {
+    margin-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+/* White Background for Auth Pages (Login/Register) */
+.mobile-nav.auth-page {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Auth page nav items styling */
+.mobile-nav.auth-page .nav-item {
+  color: #2c3e50 !important;
+}
+
+.mobile-nav.auth-page .nav-icon {
+  color: #34495e !important;
+}
+
+.mobile-nav.auth-page .nav-label {
+  color: #2c3e50 !important;
+}
+
+/* Auth page active state */
+.mobile-nav.auth-page .nav-item.active {
+  background: rgba(52, 152, 219, 0.15) !important;
+  color: #3498db !important;
+}
+
+.mobile-nav.auth-page .nav-item.active .nav-icon {
+  color: #3498db !important;
+}
+
+.mobile-nav.auth-page .nav-item.active .nav-label {
+  color: #3498db !important;
+}
+
+/* Auth page hover effects */
+.mobile-nav.auth-page .nav-item:hover {
+  background: rgba(52, 152, 219, 0.1) !important;
+}
+
+/* Enhanced mobile interactions */
+@media (hover: none) and (pointer: coarse) {
+  .nav-item:active {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .nav-item {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}

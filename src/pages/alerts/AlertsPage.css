@@ -1,0 +1,133 @@
+.alerts-page {
+  max-width: 100%;
+  padding: 0 15px;
+}
+
+.alerts-list {
+  max-height: calc(100vh - 180px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 5px;
+}
+
+/* Custom scrollbar for webkit browsers */
+.alerts-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alerts-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.alerts-list::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.alerts-list::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Alert card styles */
+.alerts-list .card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.alerts-list .card:active {
+  transform: scale(0.98);
+}
+
+.alerts-list .card-body {
+  padding: 1rem;
+}
+
+/* Unread notification indicator */
+.alerts-list .card:not(.read) {
+  background-color: #f8f9fa;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .alerts-page {
+    padding: 0 10px;
+  }
+  
+  .alerts-list {
+    max-height: calc(100vh - 160px);
+  }
+  
+  .alerts-list .card-body {
+    padding: 0.75rem;
+  }
+}
+
+/* Animation for new alerts */
+@keyframes highlight {
+  from { background-color: rgba(13, 110, 253, 0.1); }
+  to { background-color: transparent; }
+}
+
+.alerts-list .card.highlight {
+  animation: highlight 2s ease-out;
+}
+
+/* Empty state styling */
+.text-center.py-5 {
+  padding: 3rem 1rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+/* Typography */
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #212529;
+}
+
+h6 {
+  font-weight: 600;
+  color: #212529;
+}
+
+p {
+  margin-bottom: 0.25rem;
+  color: #495057;
+}
+
+.text-muted {
+  font-size: 0.825rem;
+}
+
+/* Badge styling */
+.badge {
+  font-weight: 500;
+  padding: 0.35em 0.65em;
+  font-size: 0.75em;
+}
+
+/* Button styling */
+.btn-link {
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Loading spinner */
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+  border-width: 0.2em;
+}
+
+/* Alert message styling */
+.alert {
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}

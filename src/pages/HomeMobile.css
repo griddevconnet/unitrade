@@ -1,0 +1,32 @@
+/* HomeMobile.css */
+
+.hero-section-mobile {
+  padding: 1rem 0;
+  background-color: #f8f9fa;
+}
+
+.hero-panel-mobile {
+  padding: 2rem;
+  border-radius: 1rem;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.5rem;
+}
+
+.welcome-panel-mobile {
+  background: linear-gradient(135deg, #566f7c, #2c3e50);
+}
+
+.ad-panel-mobile {
+  background: linear-gradient(135deg, #007bff, #4361ee);
+}
+
+.ad-image-mobile {
+  max-width: 120px;
+  margin-top: 1rem;
+  align-self: center;
+}

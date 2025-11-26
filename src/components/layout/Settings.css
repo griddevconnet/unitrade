@@ -1,0 +1,162 @@
+/* General Settings Container */
+.settings-container {
+  background-color: #f4f7f6;
+  padding: 2rem 0;
+}
+
+/* Sidebar Navigation */
+.settings-nav .list-group-item {
+  border: none;
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+  color: #555;
+  background-color: transparent;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.settings-nav .list-group-item:hover {
+  background-color: #e9ecef;
+  color: #000;
+}
+
+.settings-nav .list-group-item.active {
+  background-color: #e8f0fe;
+  color: #0d6efd;
+  border-left: 3px solid #0d6efd;
+  font-weight: 700;
+}
+
+.settings-nav .list-group-item svg {
+  margin-right: 1rem;
+  color: #888;
+}
+
+.settings-nav .list-group-item.active svg {
+  color: #0d6efd;
+}
+
+/* Main Content Area */
+.settings-content .card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.settings-content .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 1rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.settings-content .card-body {
+  padding: 2rem;
+}
+
+/* Form Styling */
+.form-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Toggle Button Group */
+.btn-toggle-group .btn {
+  border-color: #ced4da;
+  color: #6c757d;
+}
+
+.btn-toggle-group .btn:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-toggle-group .btn.active {
+  background-color: #0d6efd;
+  color: #fff;
+  border-color: #0d6efd;
+}
+
+/* Switch Styling */
+.form-switch .form-check-input {
+  width: 2.5em;
+  height: 1.25em;
+}
+
+/* Danger Zone */
+.danger-zone {
+  border: 2px solid #dc3545;
+  border-radius: 8px;
+  padding: 1.5rem;
+  background-color: #f8d7da;
+}
+
+.danger-zone h5 {
+  color: #721c24;
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .settings-container {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .settings-nav .list-group-item {
+  color: #ccc;
+}
+
+body.dark-mode .settings-nav .list-group-item:hover {
+  background-color: #2a2a2a;
+  color: #fff;
+}
+
+body.dark-mode .settings-nav .list-group-item.active {
+  background-color: #1c2a4d;
+  color: #8ab4f8;
+  border-left-color: #8ab4f8;
+}
+
+body.dark-mode .settings-nav .list-group-item.active svg {
+  color: #8ab4f8;
+}
+
+body.dark-mode .settings-content .card {
+  background-color: #1e1e1e;
+  border-color: #444;
+  color: #ccc;
+}
+
+body.dark-mode .settings-content .card-header {
+  background-color: #1e1e1e;
+  border-bottom-color: #444;
+}
+
+body.dark-mode .form-control {
+  background-color: #2a2a2a;
+  border-color: #444;
+  color: #ccc;
+}
+
+body.dark-mode .form-control:focus {
+  background-color: #2a2a2a;
+  color: #ccc;
+}
+
+body.dark-mode .btn-toggle-group .btn {
+  background-color: #2a2a2a;
+  color: #ccc;
+  border-color: #444;
+}
+
+body.dark-mode .btn-toggle-group .btn.active {
+  background-color: #8ab4f8;
+  color: #121212;
+  border-color: #8ab4f8;
+}
+

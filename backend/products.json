@@ -1,0 +1,86 @@
+[
+  {
+    "id": "82bf2e93-58ff-4787-9c28-e8843dc1d568",
+    "name": "Watch ",
+    "description": "men's watch",
+    "price": 65,
+    "category": "Other",
+    "condition": "New",
+    "stock": 10,
+    "features": [
+      "water resistance "
+    ],
+    "images": [
+      "http://localhost:5001/uploads/a32223f4c6104ecd966b06984d44db57.jpeg",
+      "http://localhost:5001/uploads/68db174e7bf64bcaba1dd1cc7491af38.jpeg",
+      "http://localhost:5001/uploads/38af9eb54ecf4b4fadd35f0c320284e5.jpeg"
+    ],
+    "seller": {
+      "id": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+      "name": "damedzie4@gmail.com",
+      "department": "INFORMATION AND DECISION SCIENCES ",
+      "type": "professional"
+    },
+    "dateAdded": "2025-07-13T06:54:31.974Z",
+    "status": "available",
+    "sellerId": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+    "createdAt": "2025-07-13T06:54:32.005Z",
+    "updatedAt": "2025-07-13T06:54:32.005Z"
+  },
+  {
+    "id": "1096042b-9576-4864-92aa-7503ddba4b66",
+    "name": "Watch",
+    "description": "Men's watch ",
+    "price": 65,
+    "category": "Other",
+    "condition": "New",
+    "stock": 10,
+    "features": [
+      "water resistance "
+    ],
+    "images": [
+      "http://localhost:5001/uploads/dbef1f290e1c4d84b9e2e5994a32e031.jpeg",
+      "http://localhost:5001/uploads/958d15e750c146b0b64622b8f53185ae.jpeg",
+      "http://localhost:5001/uploads/a43a735cc0dc46ca99bdd41b9620b751.jpeg"
+    ],
+    "seller": {
+      "id": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+      "name": "damedzie4@gmail.com",
+      "department": "Not specified",
+      "type": "professional"
+    },
+    "dateAdded": "2025-07-13T07:16:02.573Z",
+    "status": "available",
+    "sellerId": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+    "createdAt": "2025-07-13T07:16:02.647Z",
+    "updatedAt": "2025-07-13T07:16:02.647Z"
+  },
+  {
+    "id": "b86cf9f8-086f-4763-8d40-6c3f7c989a38",
+    "name": "Watch ",
+    "description": "mens watch",
+    "price": 65,
+    "category": "Other",
+    "condition": "New",
+    "stock": 10,
+    "features": [
+      "men's water resistance watch "
+    ],
+    "images": [
+      "http://localhost:5001/uploads/68399c7f8b4e48268823feae92a426d5.jpeg",
+      "http://localhost:5001/uploads/e13e6d663b934bae916b295166599aee.jpeg",
+      "http://localhost:5001/uploads/8c451b92c03c4854a0697deccd8f157e.jpeg"
+    ],
+    "seller": {
+      "id": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+      "name": "damedzie4@gmail.com",
+      "department": "Not specified",
+      "type": "professional"
+    },
+    "dateAdded": "2025-07-13T07:20:21.048Z",
+    "status": "available",
+    "sellerId": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+    "createdAt": "2025-07-13T07:20:22.149Z",
+    "updatedAt": "2025-07-13T07:20:22.149Z"
+  }
+]

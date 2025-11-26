@@ -1,0 +1,40 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card-seller {
+  transition: all 0.3s ease-in-out;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.product-card-seller:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.product-card-seller .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-card-seller .card-body {
+  padding: 1.25rem;
+}
+
+.product-card-seller .badge {
+  font-size: 0.8em;
+  padding: 0.4em 0.7em;
+}
+
+.dark-mode .product-card-seller {
+  background-color: #2c3034;
+  border-color: #444;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .product-card-seller:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}

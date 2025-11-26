@@ -1,0 +1,67 @@
+.splash-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  animation: fadeOut 0.9s ease-in-out forwards;
+  animation-delay: 3.5s;
+}
+
+.splash-logo {
+  animation: fadeInZoom 1.5s ease-in-out forwards;
+  max-width: 100%;
+  height: auto;
+  max-height: 80vh;
+  width: auto;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+  .splash-logo {
+    max-width: 90vw;
+    max-height: 60vh;
+  }
+}
+
+/* Tablet-specific adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .splash-logo {
+    max-width: 80vw;
+    max-height: 70vh;
+  }
+}
+
+/* Desktop adjustments */
+@media (min-width: 1025px) {
+  .splash-logo {
+    max-width: 600px;
+    max-height: 400px;
+  }
+}
+
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,201 @@
+/* Conversations List */
+.conversations-list-col {
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+}
+
+.conversation-item {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  padding: 1rem;
+}
+
+.conversation-item:hover {
+  background-color: #e9ecef;
+}
+
+.conversation-item.active {
+  background-color: #fff;
+  border-left: 4px solid #007bff;
+}
+
+.conversation-item .avatar {
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Active Conversation */
+.active-conversation {
+  background-color: #fff;
+}
+
+.message-window {
+  padding: 1.5rem;
+  max-height: calc(100vh - 200px);
+}
+
+.message-bubble-wrapper {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.message-bubble {
+  max-width: 70%;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin: 0.5rem;
+  word-wrap: break-word;
+}
+
+.message-bubble.sent {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.message-bubble.received {
+  background-color: #e9ecef;
+  color: #212529;
+}
+
+.message-bubble small {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  padding-top: 0.5rem;
+}
+
+/* Message Input */
+.message-input {
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
+
+.message-input .form-control {
+  border: none;
+  border-radius: 20px;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.message-input .btn-primary {
+  border-radius: 20px;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+  .conversations-list-col {
+    display: none;
+  }
+
+  .active-conversation {
+    display: block !important;
+  }
+
+  .message-window {
+    max-height: calc(100vh - 150px);
+  }
+
+  .message-bubble {
+    max-width: 80%;
+  }
+}
+
+/* Message Status */
+.message-status {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-left: 0.5rem;
+}
+
+/* Unread Messages */
+.unread-badge {
+  background-color: #007bff;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+}
+
+/* Loading State */
+.loading-messages {
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading-messages .spinner-border {
+  width: 3rem;
+  height: 3rem;
+  color: #007bff;
+}
+
+/* Empty State */
+.empty-messages {
+  text-align: center;
+  padding: 3rem;
+}
+
+.empty-messages h3 {
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.empty-messages p {
+  color: #868e96;
+  margin-bottom: 2rem;
+}
+
+.empty-messages .btn {
+  padding: 0.75rem 2rem;
+  border-radius: 25px;
+}
+
+/* Product Info */
+.product-info {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+}
+
+.product-info img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-right: 0.75rem;
+}
+
+.product-info .product-name {
+  font-weight: 500;
+  color: #212529;
+}
+
+.product-info .product-price {
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* Message Timestamp */
+.message-timestamp {
+  font-size: 0.75rem;
+  color: #6c757d;
+  opacity: 0.8;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #007bff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-right: 0.75rem;
+}

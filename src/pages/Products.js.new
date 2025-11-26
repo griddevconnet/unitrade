@@ -1,0 +1,444 @@
+import React, { useState, useEffect } from 'react';
+import { Container, Row, Col, Card, Button, Form, InputGroup, Dropdown, Badge } from 'react-bootstrap';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FaSearch, FaFilter, FaShoppingCart, FaHeart, FaEye, FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
+import Layout from '../components/layout/Layout';
+import { useAuth } from '../contexts/AuthContext';
+import { useCart } from '../contexts/CartContext';
+import { useWishlist } from '../contexts/WishlistContext';
+import mockApi from '../services/mockApi'; // Import mock API service
+import './Products.css'; // Import custom styles for Products page
+
+// Empty array for products - we'll fetch them from the mock API
+const INITIAL_PRODUCTS = [];
+
+// Categories
+const CATEGORIES = [
+  'All Categories',
+  'Textbooks',
+  'Electronics',
+  'Stationery',
+  'Furniture',
+  'Clothing',
+  'Food'
+];
+
+// Helper function to refresh products
+const refreshProducts = async (setProducts) => {
+  try {
+    const response = await mockApi.getProducts();
+    const apiProducts = response.data.products || [];
+    
+    // Format API products
+    const formattedApiProducts = apiProducts.map(product => ({
+      ...product,
+      seller: product.seller || {
+        id: product.sellerId || 'unknown',
+        name: product.sellerName || 'Unknown Seller',
+        department: 'Not specified'
+      },
+      status: product.status || 'available',
+      price: product.price ? (typeof product.price === 'number' ? `GH₵${product.price.toFixed(2)}` : product.price) : 'GH₵0.00'
+    }));
+    
+    setProducts(formattedApiProducts);
+    return formattedApiProducts;
+  } catch (error) {
+    console.error('Error refreshing products:', error);
+    return [];
+  }
+};
+
+const Products = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { currentUser, userRole } = useAuth();
+  const { addToCart } = useCart();
+  const { addToWishlist } = useWishlist();
+  
+  // Get search query from URL if present
+  const queryParams = new URLSearchParams(location.search);
+  const querySearch = queryParams.get('search') || '';
+  const queryCategory = queryParams.get('category') || 'All Categories';
+  
+  // State for products and filters
+  const [products, setProducts] = useState([]);
+  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [searchTerm, setSearchTerm] = useState(querySearch);
+  const [selectedCategory, setSelectedCategory] = useState(queryCategory);
+  const [showFilters, setShowFilters] = useState(false);
+  const [sortOption, setSortOption] = useState('default');
+  const [priceRange, setPriceRange] = useState({ min: '', max: '' });
+  
+  // Fetch products from mock API only
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        // Get products from mock API
+        const response = await mockApi.getProducts();
+        const apiProducts = response.data.products || [];
+        
+        console.log('Products from API:', apiProducts);
+        
+        // Format API products to match expected structure
+        const formattedApiProducts = apiProducts.map(product => ({
+          ...product,
+          // Add any missing fields
+          seller: product.seller || {
+            id: product.sellerId || 'unknown',
+            name: product.sellerName || 'Unknown Seller',
+            department: 'Not specified'
+          },
+          status: product.status || 'available',
+          // Ensure price is formatted correctly
+          price: product.price ? (typeof product.price === 'number' ? `GH₵${product.price.toFixed(2)}` : product.price) : 'GH₵0.00'
+        }));
+        
+        // Set products from API only
+        setProducts(formattedApiProducts);
+      } catch (error) {
+        console.error('Error fetching products:', error);
+        setProducts([]); // Empty array if error
+      }
+    };
+    
+    fetchProducts();
+  }, []);
+  
+  // Apply filters and sorting
+  useEffect(() => {
+    let result = [...products];
+    
+    // Apply search filter
+    if (searchTerm) {
+      result = result.filter(product => 
+        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        product.description.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+    
+    // Apply category filter
+    if (selectedCategory !== 'All Categories') {
+      result = result.filter(product => product.category === selectedCategory);
+    }
+    
+    // Apply price range filter
+    if (priceRange.min || priceRange.max) {
+      result = result.filter(product => {
+        // Extract numeric price value from string (e.g., "GH₵50.00" -> 50)
+        const numericPrice = parseFloat(product.price.replace(/[^0-9.]/g, ''));
+        const min = priceRange.min ? parseFloat(priceRange.min) : 0;
+        const max = priceRange.max ? parseFloat(priceRange.max) : Infinity;
+        return numericPrice >= min && numericPrice <= max;
+      });
+    }
+    
+    // Apply sorting
+    switch (sortOption) {
+      case 'price-low-high':
+        result.sort((a, b) => {
+          const priceA = parseFloat(a.price.replace(/[^0-9.]/g, ''));
+          const priceB = parseFloat(b.price.replace(/[^0-9.]/g, ''));
+          return priceA - priceB;
+        });
+        break;
+      case 'price-high-low':
+        result.sort((a, b) => {
+          const priceA = parseFloat(a.price.replace(/[^0-9.]/g, ''));
+          const priceB = parseFloat(b.price.replace(/[^0-9.]/g, ''));
+          return priceB - priceA;
+        });
+        break;
+      case 'name-a-z':
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case 'name-z-a':
+        result.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+      case 'newest':
+      default:
+        // In a real app, this would sort by date added
+        break;
+    }
+    
+    setFilteredProducts(result);
+  }, [products, searchTerm, selectedCategory, priceRange, sortOption]);
+  
+  // Update URL when filters change
+  useEffect(() => {
+    const params = new URLSearchParams();
+    
+    if (searchTerm) {
+      params.set('search', searchTerm);
+    }
+    
+    if (selectedCategory !== 'All Categories') {
+      params.set('category', selectedCategory);
+    }
+    
+    navigate({ search: params.toString() }, { replace: true });
+  }, [searchTerm, selectedCategory, navigate]);
+  
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setSearchTerm(e.target.elements.search.value);
+  };
+  
+  const handleCategoryChange = (category) => {
+    setSelectedCategory(category);
+  };
+  
+  const handlePriceRangeChange = (e, type) => {
+    const value = e.target.value;
+    setPriceRange(prev => ({
+      ...prev,
+      [type]: value
+    }));
+  };
+  
+  const handleSortChange = (option) => {
+    setSortOption(option);
+  };
+  
+  const handleAddToCart = (product) => {
+    addToCart(product);
+  };
+  
+  const handleAddToWishlist = (product) => {
+    addToWishlist(product);
+  };
+  
+  return (
+    <Layout>
+      <Container className="py-4">
+        <h1 className="mb-4">Products</h1>
+        
+        {/* Search and Filter Bar */}
+        <Card className="mb-4">
+          <Card.Body>
+            <Row>
+              <Col md={6}>
+                <Form onSubmit={handleSearch}>
+                  <InputGroup>
+                    <Form.Control
+                      name="search"
+                      placeholder="Search products..."
+                      defaultValue={searchTerm}
+                    />
+                    <Button type="submit" variant="primary">
+                      <FaSearch />
+                    </Button>
+                  </InputGroup>
+                </Form>
+              </Col>
+              <Col md={6} className="mt-3 mt-md-0">
+                <div className="d-flex justify-content-between">
+                  <Dropdown>
+                    <Dropdown.Toggle variant="outline-secondary" id="category-dropdown">
+                      {selectedCategory}
+                    </Dropdown.Toggle>
+                    <Dropdown.Menu>
+                      {CATEGORIES.map((category, index) => (
+                        <Dropdown.Item 
+                          key={index}
+                          active={category === selectedCategory}
+                          onClick={() => handleCategoryChange(category)}
+                        >
+                          {category}
+                        </Dropdown.Item>
+                      ))}
+                    </Dropdown.Menu>
+                  </Dropdown>
+                  
+                  <Dropdown>
+                    <Dropdown.Toggle variant="outline-secondary" id="sort-dropdown">
+                      Sort By
+                    </Dropdown.Toggle>
+                    <Dropdown.Menu>
+                      <Dropdown.Item 
+                        active={sortOption === 'default'}
+                        onClick={() => handleSortChange('default')}
+                      >
+                        Default
+                      </Dropdown.Item>
+                      <Dropdown.Item 
+                        active={sortOption === 'price-low-high'}
+                        onClick={() => handleSortChange('price-low-high')}
+                      >
+                        <FaSortAmountUp className="me-2" />
+                        Price: Low to High
+                      </Dropdown.Item>
+                      <Dropdown.Item 
+                        active={sortOption === 'price-high-low'}
+                        onClick={() => handleSortChange('price-high-low')}
+                      >
+                        <FaSortAmountDown className="me-2" />
+                        Price: High to Low
+                      </Dropdown.Item>
+                      <Dropdown.Item 
+                        active={sortOption === 'name-a-z'}
+                        onClick={() => handleSortChange('name-a-z')}
+                      >
+                        Name: A to Z
+                      </Dropdown.Item>
+                      <Dropdown.Item 
+                        active={sortOption === 'name-z-a'}
+                        onClick={() => handleSortChange('name-z-a')}
+                      >
+                        Name: Z to A
+                      </Dropdown.Item>
+                      <Dropdown.Item 
+                        active={sortOption === 'newest'}
+                        onClick={() => handleSortChange('newest')}
+                      >
+                        Newest First
+                      </Dropdown.Item>
+                    </Dropdown.Menu>
+                  </Dropdown>
+                  
+                  <Button 
+                    variant="outline-secondary" 
+                    onClick={() => setShowFilters(!showFilters)}
+                  >
+                    <FaFilter className="me-1" /> Filters
+                  </Button>
+                </div>
+              </Col>
+            </Row>
+            
+            {showFilters && (
+              <div className="mt-3 pt-3 border-top">
+                <Row>
+                  <Col md={6}>
+                    <Form.Group>
+                      <Form.Label>Price Range</Form.Label>
+                      <div className="d-flex">
+                        <InputGroup className="me-2">
+                          <InputGroup.Text>GH₵</InputGroup.Text>
+                          <Form.Control
+                            type="number"
+                            placeholder="Min"
+                            value={priceRange.min}
+                            onChange={(e) => handlePriceRangeChange(e, 'min')}
+                          />
+                        </InputGroup>
+                        <InputGroup>
+                          <InputGroup.Text>GH₵</InputGroup.Text>
+                          <Form.Control
+                            type="number"
+                            placeholder="Max"
+                            value={priceRange.max}
+                            onChange={(e) => handlePriceRangeChange(e, 'max')}
+                          />
+                        </InputGroup>
+                      </div>
+                    </Form.Group>
+                  </Col>
+                </Row>
+              </div>
+            )}
+          </Card.Body>
+        </Card>
+        
+        {/* Results Summary */}
+        <div className="mb-4 d-flex justify-content-between align-items-center">
+          <p className="mb-0">
+            Showing {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
+            {searchTerm && <span> for "<strong>{searchTerm}</strong>"</span>}
+            {selectedCategory !== 'All Categories' && (
+              <Badge bg="primary" className="ms-2">{selectedCategory}</Badge>
+            )}
+          </p>
+          {(searchTerm || selectedCategory !== 'All Categories') && (
+            <Button 
+              variant="outline-secondary" 
+              size="sm"
+              onClick={() => {
+                setSearchTerm('');
+                setSelectedCategory('All Categories');
+                navigate('/products');
+              }}
+            >
+              Clear Filters
+            </Button>
+          )}
+        </div>
+        
+        {/* Products Grid */}
+        {filteredProducts.length > 0 ? (
+          <Row>
+            {filteredProducts.map(product => (
+              <Col key={product.id} md={4} sm={6} className="mb-4">
+                <Card className="h-100 product-card">
+                  <Card.Img 
+                    variant="top" 
+                    src={product.images[0]} 
+                    alt={product.name}
+                    onError={(e) => {
+                      // If image fails to load, replace with a reliable placeholder
+                      e.target.onerror = null;
+                      e.target.src = `https://picsum.photos/seed/${product.id}/400/300`;
+                    }}
+                  />
+                  <Card.Body>
+                    <Card.Title>{product.name}</Card.Title>
+                    <Card.Text className="text-truncate">{product.description}</Card.Text>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <span className="fw-bold">{product.price}</span>
+                      <Badge bg="success">{product.status}</Badge>
+                    </div>
+                    <div className="mt-2 small text-muted">
+                      Seller: {product.seller.name} ({product.seller.department})
+                    </div>
+                  </Card.Body>
+                  <Card.Footer className="bg-white">
+                    <div className="d-flex justify-content-between">
+                      <Button 
+                        variant="outline-primary" 
+                        size="sm"
+                        as={Link}
+                        to={`/products/${product.id}`}
+                      >
+                        <FaEye className="me-1" /> View
+                      </Button>
+                      <div>
+                        {userRole === 'buyer' && (
+                          <>
+                            <Button 
+                              variant="outline-danger" 
+                              size="sm"
+                              className="me-2"
+                              onClick={() => handleAddToWishlist(product)}
+                            >
+                              <FaHeart />
+                            </Button>
+                            <Button 
+                              variant="outline-success" 
+                              size="sm"
+                              onClick={() => handleAddToCart(product)}
+                            >
+                              <FaShoppingCart />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </Card.Footer>
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        ) : (
+          <div className="text-center py-5">
+            <h4>No products found</h4>
+            <p className="text-muted">
+              Try adjusting your search or filter criteria
+            </p>
+          </div>
+        )}
+      </Container>
+    </Layout>
+  );
+};
+
+export default Products;

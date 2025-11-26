@@ -1,0 +1,73 @@
+.footer-container {
+  background-color: #2c3e50; /* A deeper, more modern blue-gray */
+  color: #ecf0f1; /* A softer white */
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+
+}
+
+.footer-container h5 {
+  color: #f1c40f; /* A vibrant yellow for headings */
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-container p,
+.footer-container .list-unstyled li {
+  color: #bdc3c7; /* A light gray for text */
+}
+
+.footer-container .list-unstyled a {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-container .list-unstyled a:hover {
+  color: #f1c40f; /* Highlight color on hover */
+  padding-left: 5px;
+}
+
+.social-icons a {
+  color: #ecf0f1;
+  margin-right: 15px;
+  font-size: 1.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f1c40f;
+  transform: translateY(-2px);
+}
+
+.newsletter-form .form-control {
+  background-color: #34495e;
+  border: 1px solid #4a627a;
+  color: #ecf0f1;
+}
+
+.newsletter-form .form-control::placeholder {
+  color: #95a5a6;
+}
+
+.newsletter-form .btn-primary {
+  background-color: #f1c40f;
+  border-color: #f1c40f;
+  color: #2c3e50;
+  font-weight: bold;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.newsletter-form .btn-primary:hover {
+  background-color: #e1b30d;
+  border-color: #e1b30d;
+}
+
+.footer-bottom {
+  border-top: 1px solid #34495e;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+  color: #95a5a6;
+}

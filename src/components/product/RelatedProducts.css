@@ -1,0 +1,85 @@
+/* RelatedProducts.css */
+
+.related-products-container {
+  margin-top: 40px;
+  padding: 25px 0;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.related-products-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #212529;
+}
+
+.related-product-slide {
+  padding: 0 10px;
+}
+
+.related-product-card .product-card {
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.related-product-card .product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.related-product-card .product-image {
+  height: 150px;
+}
+
+.related-product-card .product-title {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.related-product-card .product-price {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.related-product-card .view-product-btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+/* Slick Carousel Overrides */
+.slick-dots li button:before {
+  font-size: 12px;
+  color: #0d6efd;
+  opacity: 0.5;
+}
+
+.slick-dots li.slick-active button:before {
+  opacity: 1;
+}
+
+.slick-prev, .slick-next {
+  width: 40px;
+  height: 40px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.slick-prev:before, .slick-next:before {
+  font-family: 'slick';
+  font-size: 20px;
+  color: #0d6efd;
+}
+
+.slick-prev {
+  left: -20px;
+}
+
+.slick-next {
+  right: -20px;
+}

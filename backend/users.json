@@ -1,0 +1,33 @@
+[
+  {
+    "id": "1b070068-162f-4cbc-9032-46bb71aac7fd",
+    "email": "damedzie4@gmail.com",
+    "password": "$2a$10$w7QuJkK25v5Rl.Vn5ixEdOKNZgEm.EKT6XZzI9aGGcxzDoiR204me",
+    "firstName": "Desmond",
+    "lastName": "Amedzie",
+    "role": "seller",
+    "emailVerified": true,
+    "active": true
+  },
+  {
+    "id": "1fc39f56-e54a-4fc5-9c30-5407a58e1129",
+    "email": "delovekofi776@gmail.com",
+    "password": "$2a$10$mHHIc1BE4EEKeJfwLDeJ9OLrRYDuSqgrJImZnUCZyRPpsYH3E/I/a",
+    "firstName": "Edem",
+    "lastName": "Desmond",
+    "role": "buyer",
+    "emailVerified": true,
+    "active": true
+  },
+  {
+    "id": "1752083859951",
+    "email": "unitrade.decnoc@gmail.com",
+    "password": "$2a$10$ZHccwbEgbnleXt1Wv6CojuYGBA9sUvVpIk/zcJ68hpLuwSyttQZAu",
+    "firstName": "Admin",
+    "lastName": "User",
+    "role": "admin",
+    "verified": true,
+    "createdAt": "2025-07-09T17:57:39.951Z",
+    "updatedAt": "2025-07-09T17:57:39.953Z"
+  }
+]

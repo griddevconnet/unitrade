@@ -1,0 +1,219 @@
+/* Modern Search Container */
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Search Input - Blue Glass Effect */
+.search-bar {
+  width: 100%;
+  height: 40px;
+  padding: 0.5rem 1rem;
+  padding-right: 3.5rem;
+  font-size: 0.95rem;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 25px !important;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Style for when input has text */
+.search-bar.has-text {
+  padding-right: 1rem; /* Remove right padding when icon is hidden */
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  transform: scale(1.02);
+}
+
+.search-bar::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1;
+  transition: all 0.2s ease;
+  font-weight: 400;
+}
+
+/* Better placeholder visibility on focus */
+.search-bar:focus::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Style for input text */
+.search-bar {
+  color: #1a202c !important; /* Ensure text color is dark enough */
+}
+
+/* Hover and focus states - slightly darker than default */
+.search-bar:focus,
+.search-bar:active,
+.search-bar:hover {
+  background-color: #cbd5e0 !important; /* Darker than default */
+  border-color: #7f8ea3 !important; /* Darker border on hover/focus */
+  box-shadow: 0 0 0 3px rgba(113, 128, 150, 0.2) !important; /* Add focus ring */
+}
+
+/* Hide search icon when input has text */
+.search-bar.has-text + .search-button {
+  display: none !important; /* More reliable way to hide the icon */
+}
+
+/* Show search icon when input is focused */
+.search-bar:focus + .search-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Search Clear Button */
+.search-clear {
+  position: absolute;
+  right: 44px; /* Position to the left of the search button */
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none !important;
+  color: #6c757d !important;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.search-clear:hover {
+  color: #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.1) !important;
+  opacity: 1;
+}
+
+/* Search Button */
+.search-button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.2s ease;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+.search-button:hover, 
+.search-button:focus {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 1) !important;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .search-container {
+    max-width: 100%;
+    padding: 0 0.5rem;
+    margin: 0 auto;
+    position: relative;
+  }
+  
+  .search-bar {
+    height: 44px;
+    font-size: 1rem;
+    padding: 0.5rem 3.5rem 0.5rem 1rem;
+    border-radius: 25px !important;
+    width: 100%;
+    box-sizing: border-box;
+    /* Apply same glass effect on mobile */
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    box-shadow: 
+      0 4px 15px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .search-button {
+    padding: 0;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 36px;
+    width: 36px;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Apply glass effect to mobile search button */
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+  
+  .search-clear {
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+  }
+
+  .search-bar:focus,
+  .search-bar:active,
+  .search-bar:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 
+      0 0 0 3px rgba(255, 255, 255, 0.2),
+      0 8px 25px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+
+  .search-bar.has-text {
+    padding-right: 8rem; /* Make room for both clear and search buttons */
+  }
+  
+  .search-bar.has-text + .search-button {
+    display: flex !important; /* Keep search button visible */
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    color: rgba(255, 255, 255, 1) !important;
+  }
+}

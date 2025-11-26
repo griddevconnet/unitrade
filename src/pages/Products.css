@@ -1,0 +1,85 @@
+/* Products.css */
+
+/* --- Filter Bar --- */
+.products-filter-bar {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #dee2e6;
+}
+
+.products-filter-bar .row {
+  width: 100%;
+}
+
+.products-filter-bar .input-group {
+  width: 100%;
+}
+
+.products-filter-bar .d-flex.justify-content-end {
+  flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+  gap: 0.5rem; /* Add space between wrapped items */
+}
+
+/* --- Advanced Filters --- */
+.products-filter-bar .mt-3 {
+  border-top: 1px solid #dee2e6;
+  padding-top: 1rem;
+  margin-top: 1rem !important;
+}
+
+/* --- Filter Section --- */
+.filter-card {
+  position: sticky;
+  top: 20px;
+}
+
+/* --- Product Cards --- */
+.product-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-card .card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-card .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 40px;
+}
+
+.product-card .card-text {
+  min-height: 48px; /* 2 lines of text */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 767.98px) { /* Below md */
+  .filter-card {
+    position: static;
+    top: auto;
+    margin-bottom: 2rem;
+  }
+
+  .product-card .card-img-top {
+    height: 180px;
+  }
+}
+
+@media (max-width: 575.98px) { /* Below sm */
+  .product-card .card-title {
+    font-size: 0.9rem;
+    min-height: auto;
+  }
+
+  .product-card .card-text {
+    font-size: 0.8rem;
+    min-height: auto;
+  }
+}

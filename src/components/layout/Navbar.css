@@ -1,0 +1,429 @@
+.navbar-gradient {
+  background: linear-gradient(135deg, #4567b7, #2196f3);
+  color: white;
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1rem;
+}
+
+/* Buyer specific navbar tweaks */
+.buyer-navbar .buyer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.4rem;
+}
+
+.buyer-navbar .buyer-nav-icon {
+  font-size: 1.2rem;
+  color: #ffcc00;
+}
+
+.buyer-navbar .buyer-nav-username {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffcc00;
+}
+
+.buyer-navbar .nav-link:hover .buyer-nav-icon,
+.buyer-navbar .nav-link:hover .buyer-nav-username {
+  color: #ffe066;
+}
+
+.navbar-shadow {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Backdrop overlay shown behind mobile menu */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 900; /* Below navbar (default 1000+) and mobile-menu-items (1000) */
+}
+
+.navbar-brand-container {
+  display: flex !important;
+  align-items: center;
+  padding: 0.25rem 0 !important;
+  margin: 0;
+  height: 100%;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-brand-container:hover {
+  opacity: 0.9;
+  text-decoration: none;
+}
+
+.navbar-brand-container .navbar-logo {
+  height: 40px;  /* Reduced from 60px */
+  width: auto;
+  margin-right: 8px;  /* Slightly reduced margin */
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand-container:hover .navbar-logo {
+  transform: scale(1.05);
+}
+
+.navbar-brand-container .brand-text {
+  color: white !important;
+  font-weight: 600;
+  font-size: 1.2rem;  /* Slightly reduced font size */
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  display: inline-block !important;
+  vertical-align: middle;
+  position: relative;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #fff, #f0f0f0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.navbar .nav-link {
+  color: white !important;
+}
+
+.navbar .nav-link:hover {
+  color: #ffcc00 !important;
+}
+
+/* Desktop search bar container */
+.navbar .d-none.d-lg-flex {
+  max-width: 500px;
+  flex: 1;
+}
+
+/* Compact search bar styles */
+.navbar .form-control {
+  height: 40px !important;
+  font-size: 0.95rem !important;
+  padding: 0.5rem 1rem !important;
+}
+
+.navbar .btn-outline-primary {
+  height: 32px !important;
+  width: 32px !important;
+  padding: 0.25rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar .btn-outline-primary {
+  border-color: white !important;
+  color: white !important;
+}
+
+.navbar .btn-outline-primary:hover {
+  background-color: #ffcc00 !important;
+  border-color: #ffcc00 !important;
+  color: white !important;
+}
+
+
+
+/* Clean Solid Mobile Menu */
+.mobile-menu-items {
+  background: #0d47a1 !important; /* Solid dark blue */
+  background-image: none !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  margin: 1rem 0.5rem 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  animation: slideInDown 0.3s ease-out !important;
+  position: relative;
+  z-index: 1000;
+  border: 2px solid #0a3a8a !important;
+  overflow: hidden;
+}
+
+/* Ensure menu items have solid background */
+.mobile-menu-items::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: inherit;
+  z-index: -1;
+}
+
+/* Menu items with solid background */
+.mobile-menu-items .nav-link {
+  color: #ffffff !important; /* Pure white text */
+  background-color: transparent !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 8px !important;
+  margin: 0.5rem 0 !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  font-weight: 600 !important;
+}
+
+.mobile-menu-items .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) translateX(5px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Slide in animation */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Menu Items layout - (merged into styles above) */
+
+.mobile-menu-items .nav-link:active {
+  transform: translateX(5px) scale(0.98) !important;
+}
+
+/* Menu Icons - yellow accent */
+.mobile-menu-items .nav-link svg {
+  font-size: 1.1rem !important;
+  margin-right: 0.75rem !important;
+  color: #ffcc00 !important; /* Yellow icons */
+  opacity: 0.95 !important;
+  transition: all 0.3s ease !important;
+}
+
+.mobile-menu-items .nav-link:hover svg {
+  color: #ffcc00 !important;
+  opacity: 1 !important;
+  transform: scale(1.05) !important;
+}
+
+/* Menu Divider */
+.mobile-menu-items hr {
+  border-color: rgba(33, 150, 243, 0.5) !important;
+  margin: 1rem 0 !important;
+}
+
+/* Special styling for logout button - keep consistent text/icon colors */
+.mobile-menu-items .nav-link:last-child {
+  background: rgba(220, 53, 69, 0.15) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.mobile-menu-items .nav-link:last-child:hover {
+  background: rgba(220, 53, 69, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.mobile-menu-items .nav-link:last-child svg {
+  color: #ffcc00 !important;
+}
+
+.mobile-menu-items .nav-link:last-child:hover svg {
+  color: #ffcc00 !important;
+}
+
+/* Mobile Navbar Collapse Glass Effect (for non-authenticated users) */
+.navbar-collapse.show,
+.navbar-collapse.collapsing {
+  background: rgba(33, 150, 243, 0.25) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(33, 150, 243, 0.4) !important;
+  border-radius: 20px !important;
+  padding: 1.5rem !important;
+  margin-top: 1rem !important;
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(33, 150, 243, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+  animation: slideInDown 0.3s ease-out !important;
+}
+
+/* Ensure unauthenticated menu items are visible on dark background */
+.navbar-collapse .nav-link {
+  color: #ffffff !important; /* pure white text */
+  padding: 0.75rem 1rem !important;
+  border-radius: 12px !important;
+  margin-bottom: 0.5rem !important;
+  transition: all 0.3s ease !important;
+  font-weight: 600 !important;
+}
+
+.navbar-collapse .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  transform: translateX(5px) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Login/Register Icons - yellow accent */
+.navbar-collapse .nav-link svg {
+  color: #ffcc00 !important; /* yellow icons */
+  margin-right: 0.5rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.navbar-collapse .nav-link:hover svg {
+  color: #ffcc00 !important;
+}
+
+/* Mobile Search Bar Animation */
+.mobile-search-container {
+  transition: all 0.3s ease !important;
+  overflow: hidden !important;
+}
+
+.mobile-search-container.menu-open {
+  max-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(-10px) !important;
+}
+
+/* Responsive styles for collapsed navbar */
+@media (max-width: 991.98px) { /* Bootstrap's lg breakpoint */
+  .navbar {
+    padding: 0.5rem 1rem !important;
+    min-height: 60px; /* Ensure consistent navbar height */
+  }
+
+  .navbar-brand-container {
+    display: flex !important;
+    align-items: center;
+    padding: 0.25rem 0 !important;
+    margin: 0;
+    height: 100%;
+    flex: 1;
+    min-width: 0; /* Allow the container to shrink if needed */
+  }
+
+  .navbar-brand-container .navbar-logo {
+    height: 26px;
+    width: auto;
+    margin-right: 8px;
+    object-fit: contain;
+  }
+
+  .navbar-brand-container .brand-text {
+    font-size: 1.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px; /* Prevent text from overflowing */
+  }
+  
+  /* Ensure the navbar brand takes appropriate space */
+  .navbar > .container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .navbar-collapse {
+    position: fixed;
+    top: 60px; /* Height of the navbar */
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0.5rem 1rem 1.5rem;
+    background-color: rgba(69, 103, 183, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .navbar-collapse.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar-collapse .form-control {
+    width: 100%;
+  }
+
+  .navbar-collapse .d-flex {
+    width: 100%;
+    margin-bottom: 1rem; /* Add space between search and nav links */
+  }
+
+  .navbar .d-flex {
+    margin-top: 0.5rem;
+  }
+
+  .navbar-collapse .ms-auto {
+    margin-left: 0 !important;
+  }
+
+  .navbar-nav {
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0;
+  }
+  
+  .mobile-menu-items {
+    padding: 0.5rem 0;
+  }
+  
+  .mobile-menu-items .nav-link {
+    padding: 0.75rem 1rem !important;
+    margin: 0.25rem 0;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+  }
+  
+  .mobile-menu-items .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .mobile-menu-items hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 0.75rem 0;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.5rem 1rem;
+  }
+
+  .navbar-nav .nav-link.active {
+    font-weight: bold;
+  }
+}
+
+.navbar-toggler.account-toggler {
+  display: flex;
+  align-items: center;
+  color: white !important;
+  border: 1px solid white !important;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
